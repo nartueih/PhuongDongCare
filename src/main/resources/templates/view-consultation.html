@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Consultation Details | PhuongDongCare</title>
+  <title>Chi tiết buổi tư vấn | PhuongDongCare</title>
   <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -148,38 +148,40 @@
 <div class="consultation-container">
   <div class="consultation-card">
     <div class="card-header">
-      Consultation Details
+      Chi tiết buổi tư vấn
     </div>
     <div class="card-body">
       <div class="details">
-        <p><strong>Patient:</strong> <span th:text="${consultation.user.fullName}"></span></p>
-        <p><strong>Doctor:</strong> <span th:text="${consultation.doctor.username}"></span></p>
-        <p><strong>Date:</strong>
+        <p><strong>Bệnh nhân.:</strong> <span th:text="${consultation.user.fullName}"></span></p>
+        <p><strong>Bác sĩ:</strong> <span th:text="${consultation.doctor.username}"></span></p>
+        <p><strong>Ngày:</strong>
           <span th:text="${#temporals.format(consultation.consultationDate, 'dd/MM/yyyy HH:mm')}"></span>
         </p>
-        <p><strong>Diagnosis:</strong> <span th:text="${consultation.diagnosis}"></span></p>
-        <p><strong>Notes:</strong> <span th:text="${consultation.notes}"></span></p>
-        <p><strong>Prescription:</strong> <span th:text="${consultation.prescription}"></span></p>
-        <p><strong>Price:</strong> <span th:text="${consultation.price}"></span> $</p>
+        <p><strong>Chuẩn đoán:</strong> <span th:text="${consultation.diagnosis}"></span></p>
+        <p><strong>Ghi chú:</strong> <span th:text="${consultation.notes}"></span></p>
+        <p><strong>Kê đơn:</strong> <span th:text="${consultation.prescription}"></span></p>
+        <p><strong>Tổng tiền:</strong>
+          <span th:text="${consultation.price != null ? #numbers.formatDecimal(consultation.price, 0, 'COMMA', 0, 'POINT') + ' VNĐ' : '0 VNĐ'}"></span>
+        </p>
       </div>
 
       <!-- Payment Status Section -->
       <div th:if="${consultation.paymentStatus == 'PAID'}"
            class="payment-status paid">
-        <h4>Payment Completed</h4>
-        <p>Paid on <span th:text="${#temporals.format(consultation.paymentDate, 'dd/MM/yyyy HH:mm')}"></span></p>
-        <p>Method: <span th:text="${consultation.paymentMethod}"></span></p>
+        <h4>Đã thanh toán</h4>
+        <p>Thời gian <span th:text="${#temporals.format(consultation.paymentDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <p>Phương thức: <span th:text="${consultation.paymentMethod}"></span></p>
       </div>
 
       <div th:if="${consultation.paymentStatus != 'PAID'}"
            class="text-center mt-4">
         <div class="payment-status unpaid mb-3">
-          <h4>Payment Pending</h4>
-          <p>Please complete the payment for this consultation</p>
+          <h4>Đang thanh toán</h4>
+          <p>Vui lòng hoàn tất thanh toán</p>
         </div>
         <a th:href="@{/consultations/payment/{id}(id=${consultation.id})}"
            class="btn btn-pay">
-          Proceed to Payment
+         Tiến hành thanh toán
         </a>
       </div>
     </div>
@@ -187,7 +189,7 @@
 
   <div class="text-center">
     <a th:href="@{/dashboard}" class="btn btn-return">
-      Return to Dashboard
+      Quay lại
     </a>
   </div>
 </div>
@@ -196,8 +198,8 @@
 <script th:if="${param.paymentSuccess}">
   document.addEventListener('DOMContentLoaded', function() {
     Swal.fire({
-      title: 'Payment Successful!',
-      text: 'Your payment has been processed successfully.',
+      title: 'Thanh toán thành công!',
+      text: 'Bạn đã thanh toán thành công cho buổi tư vấn của mình.',
       icon: 'success',
       confirmButtonColor: 'var(--success)'
     });

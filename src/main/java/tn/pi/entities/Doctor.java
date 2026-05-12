@@ -27,6 +27,18 @@ public class Doctor {
     @NotBlank(message = "Specialization is required")
     private String specialization;
 
+    @Column(name = "room")
+    private String room;
+
+    @Column(name = "photo_filename")
+    private String photoFilename;
+
+    @Enumerated(EnumType.STRING)
+    private DoctorEmploymentStatus employmentStatus = DoctorEmploymentStatus.CHO_DUYET;
+
+    @Enumerated(EnumType.STRING)
+    private AppRole role = AppRole.DOCTOR;
+
     public Doctor() {
     }
 
@@ -76,5 +88,47 @@ public class Doctor {
 
     public void setSpecialization(String specialization) {
         this.specialization = specialization;
+    }
+
+    public String getRoom() {
+        return room;
+    }
+
+    public void setRoom(String room) {
+        this.room = room;
+    }
+
+    public String getPhotoFilename() {
+        return photoFilename;
+    }
+
+    public void setPhotoFilename(String photoFilename) {
+        this.photoFilename = photoFilename;
+    }
+
+    public DoctorEmploymentStatus getEmploymentStatus() {
+        return employmentStatus;
+    }
+
+    public void setEmploymentStatus(DoctorEmploymentStatus employmentStatus) {
+        this.employmentStatus = employmentStatus;
+    }
+
+    public AppRole getRole() {
+        return role;
+    }
+
+    public void setRole(AppRole role) {
+        this.role = role;
+    }
+
+    @PrePersist
+    public void prePersist() {
+        if (this.employmentStatus == null) {
+            this.employmentStatus = DoctorEmploymentStatus.CHO_DUYET;
+        }
+        if (this.role == null) {
+            this.role = AppRole.DOCTOR;
+        }
     }
 }

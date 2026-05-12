@@ -1,226 +1,130 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Admin Appointments | PhuongDongCare</title>
-  <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #8a89e8;
-      --primary-light: #afaef5;
-      --primary-dark: #8981db;
-      --secondary: #9392d1;
-      --accent: #a38ced;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg,
-      #ffffff 0%,
-      #edf1f4 30%,
-      #c7c7ea 70%,
-      #ccbfed 100%);
-      min-height: 100vh;
-      color: #333;
-      background-attachment: fixed;
-    }
-
-    .dashboard-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .admin-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      border-radius: 15px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      backdrop-filter: blur(5px);
-      background-color: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .admin-card {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255,255,255,0.5);
-      overflow: hidden;
-    }
-
-    .card-header {
-      background: linear-gradient(135deg, var(--secondary), var(--accent));
-      color: white;
-      padding: 1.5rem;
-      font-weight: 500;
-      font-size: 1.25rem;
-      border-radius: 12px 12px 0 0 !important;
-    }
-
-    .card-body {
-      padding: 2rem;
-    }
-
-    .table {
-      margin-top: 1rem;
-      border-collapse: separate;
-      border-spacing: 0 10px;
-    }
-
-    .table th {
-      background-color: var(--primary-light);
-      color: white;
-      font-weight: 500;
-      border: none;
-    }
-
-    .table td {
-      background-color: rgba(255,255,255,0.8);
-      vertical-align: middle;
-    }
-
-    .table tr {
-      transition: all 0.3s ease;
-    }
-
-    .table tr:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    .btn-danger {
-      background: linear-gradient(135deg, #ff6b6b, #ff5252);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(255,107,107,0.3);
-    }
-
-    .btn-danger:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(255,107,107,0.4);
-      background: linear-gradient(135deg, #ff5252, #ff3547);
-    }
-
-    .btn-return {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border: none;
-      border-radius: 8px;
-      padding: 10px 20px;
-      color: white;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(138, 137, 232, 0.3);
-      margin-top: 1.5rem;
-    }
-
-    .btn-return:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(138, 137, 232, 0.4);
-      background: linear-gradient(135deg, var(--accent), var(--primary-dark));
-    }
-
-    .status-pending {
-      color: #ff9800;
-      font-weight: 500;
-    }
-
-    .status-confirmed {
-      color: #4caf50;
-      font-weight: 500;
-    }
-
-    .status-cancelled {
-      color: #f44336;
-      font-weight: 500;
-    }
-
-    @media (max-width: 768px) {
-      .dashboard-container {
-        padding: 1rem;
-      }
-
-      body {
-        background: linear-gradient(135deg,
-        #ffffff 10%,
-        #edf1f4 30%,
-        #bfbfe6 70%,
-        #b9a9e3 100%);
-      }
-
-      .table-responsive {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .table td, .table th {
-        white-space: nowrap;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý lịch hẹn | PhuongDongCare</title>
+    <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 <body>
-<!-- Main Content -->
-<div class="dashboard-container">
-  <div class="admin-header">
-    <h1>Appointments Management</h1>
-  </div>
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <a th:href="@{/admin/dashboard}" class="admin-brand">
+            <i class="bi bi-hospital"></i>
+            <span>PhuongDongCare Admin</span>
+        </a>
+        <nav class="admin-nav">
+            <a th:href="@{/admin/dashboard}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-grid"></i>Tổng quan</span>
+            </a>
+            <a th:href="@{/admin/users}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-people"></i>Người dùng</span>
+                <span class="admin-nav-badge" th:text="${navUsersCount}">0</span>
+            </a>
+            <a th:href="@{/admin/doctors}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-person-badge"></i>Bác sĩ</span>
+                <span class="admin-nav-badge" th:text="${navDoctorsCount}">0</span>
+            </a>
+            <a th:href="@{/admin/appointments}" class="admin-nav-link active">
+                <span class="admin-nav-title"><i class="bi bi-calendar-check"></i>Lịch hẹn</span>
+                <span class="admin-nav-badge" th:text="${navAppointmentsCount}">0</span>
+            </a>
+            <a th:href="@{/admin/reviews}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-star-half"></i>Quản lý đánh giá</span>
+                <span class="admin-nav-badge" th:text="${navReviewsCount}">0</span>
+            </a>
+        </nav>
+        <div class="admin-sidebar-footer">
+            <a th:href="@{/admin/logout}" class="logout-link">
+                <i class="bi bi-box-arrow-right"></i>Đăng xuất
+            </a>
+        </div>
+    </aside>
 
-  <div class="admin-card">
-    <div class="card-header">
-      <h3 class="mb-0">All Scheduled Appointments</h3>
-    </div>
-    <div class="card-body">
-      <div class="table-responsive">
-        <table class="table table-hover">
-          <thead>
-          <tr>
-            <th>ID</th>
-            <th>Doctor</th>
-            <th>Patient</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Status</th>
-            <th>Price</th>
-            <th>Actions</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr th:each="appointment : ${appointments}">
-            <td th:text="${appointment.id}"></td>
-            <td th:text="${appointment.doctor.username}"></td>
-            <td th:text="${appointment.user.fullName}"></td>
-            <td th:text="${#temporals.format(appointment.date, 'MMM dd, yyyy')}"></td>
-            <td th:text="${#temporals.format(appointment.time, 'hh:mm a')}"></td>
-            <td>
-                <span th:class="${'status-' + appointment.status.toLowerCase()}"
-                      th:text="${appointment.status}">
-                </span>
-            </td>
-            <td th:text="${'$' + appointment.price}"></td>
-            <td>
-              <form th:action="@{/admin/appointments/delete}" method="post">
-                <input type="hidden" name="id" th:value="${appointment.id}">
-                <button type="submit" class="btn btn-danger">Delete</button>
-              </form>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-      <a th:href="@{/admin/dashboard}" class="btn btn-return">Return to Dashboard</a>
-    </div>
-  </div>
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <h1>Quản lý lịch hẹn</h1>
+                <p>Theo dõi toàn bộ lịch khám và xử lý các lịch không hợp lệ.</p>
+            </div>
+            <div class="topbar-chip">
+                <i class="bi bi-calendar2-week-fill"></i>
+                <span th:text="'Tổng lịch hẹn: ' + ${#lists.size(appointments)}">Tổng lịch hẹn: 0</span>
+            </div>
+        </header>
+
+        <section class="admin-panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Danh sách lịch hẹn</h2>
+                    <p class="panel-subtitle">Bao gồm thông tin bệnh nhân, bác sĩ, thời gian và trạng thái khám.</p>
+                </div>
+                <div class="page-actions">
+                    <a th:href="@{/admin/dashboard}" class="btn-soft-primary">
+                        <i class="bi bi-arrow-left"></i> Quay lại tổng quan
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bác sĩ</th>
+                        <th>Bệnh nhân</th>
+                        <th>Ngày khám</th>
+                        <th>Giờ khám</th>
+                        <th>Trạng thái</th>
+                        <th>Giá khám</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(appointments)}">
+                        <td colspan="8" class="text-center text-muted">Chưa có dữ liệu lịch hẹn.</td>
+                    </tr>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.id}">1</td>
+                        <td th:text="${appointment.doctor != null ? appointment.doctor.username : 'Không xác định'}">BS. A</td>
+                        <td th:text="${appointment.user != null ? appointment.user.fullName : 'Không xác định'}">Nguyễn Văn A</td>
+                        <td th:text="${appointment.date != null ? #temporals.format(appointment.date, 'dd/MM/yyyy') : '-'}">01/01/2026</td>
+                        <td th:text="${appointment.time != null ? #temporals.format(appointment.time, 'HH:mm') : '-'}">09:00</td>
+                        <td th:with="status=${appointment.status == null ? 'CHƯA CẬP NHẬT' : appointment.status},
+                                     statusKey=${appointment.status == null ? 'unknown' : #strings.toLowerCase(appointment.status)}">
+                                <span class="status-pill"
+                                      th:classappend="${statusKey == 'pending' ? ' status-pending' :
+                                                      statusKey == 'confirmed' ? ' status-confirmed' :
+                                                      statusKey == 'completed' ? ' status-completed' :
+                                                      statusKey == 'cancelled' ? ' status-cancelled' :
+                                                      ' status-unknown'}"
+                                      th:text="${status}">
+                                    Chờ xác nhận
+                                </span>
+                        </td>
+                        <td th:text="${appointment.price != null ? #numbers.formatDecimal(appointment.price, 0, 'COMMA', 0, 'POINT') + ' đ' : '-'}">
+                            200.000 đ
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/appointments/delete}" method="post">
+                                <input type="hidden" name="id" th:value="${appointment.id}">
+                                <button type="submit"
+                                        class="btn-soft-danger"
+                                        onclick="return confirm('Bạn có chắc muốn xóa lịch hẹn này không?');">
+                                    <i class="bi bi-trash3"></i> Xóa
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

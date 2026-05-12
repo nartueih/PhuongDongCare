@@ -5,6 +5,7 @@
     <title>PhuongDongCare | Home</title>
     <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/chatbot.css}">
     <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <style>
@@ -279,14 +280,13 @@
         <div class="hero-content">
             <div class="hero-text">
                 <div class="company-name">PhuongDongCare</div>
-                <h1 class="hero-title">Your Health, Our Priority</h1>
+                <h1 class="hero-title">Sức khỏe của bạn, trách nhiệm của chúng tôi</h1>
                 <p class="hero-subtitle">
-                    Connecting patients with top-rated doctors for seamless healthcare experiences.
-                    Book appointments, get consultations, and manage your health records - all in one place.
+                    Kết nối bệnh nhân với các bác sĩ hàng đầu để có trải nghiệm chăm sóc sức khỏe liền mạch.
+                    Đặt lịch hẹn, tư vấn và quản lý hồ sơ sức khỏe của bạn - tất cả trên một nền tảng.
                 </p>
                 <div class="btn-container">
-                    <a th:href="@{/register}" class="btn btn-primary">Patient Registration</a>
-                    <a th:href="@{/doctor/register}" class="btn btn-teal">Doctor Application</a>
+                    <a th:href="@{/login}" class="btn btn-primary">Khám phá ngay</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -298,19 +298,19 @@
     </div>
 
     <div class="features-section" data-aos="fade-up">
-        <h2 class="section-title">Why Choose PhuongDongCare?</h2>
+        <h2 class="section-title">Tại sao nên chọn PhuongDongCare?</h2>
         <div class="features-grid">
-            <div class="card">Fast Appointment Booking</div>
-            <div class="card">Top-Rated Doctors</div>
-            <div class="card">Secure Online Consultations</div>
-            <div class="card">Health Records in One Place</div>
+            <div class="card">Đặt lịch hẹn nhanh chóng</div>
+            <div class="card">Đội ngũ bác sĩ hàng đầu</div>
+            <div class="card">Bảo mật thông tin</div>
+            <div class="card">Lưu trữ hồ sơ khám bệnh</div>
         </div>
     </div>
 
     <div class="carousel teal-bg" data-aos="fade-up">
         <div class="testimonial-widget">
-            <p class="testimonial-text" id="testimonial-text">"PhuongDongCare changed my healthcare experience completely."</p>
-            <p class="testimonial-author" id="testimonial-author">- Amira Ben Salah</p>
+            <p class="testimonial-text" id="testimonial-text">"PhuongDongCare mang đến cho oôi một trải nghiệm tuyệt vời."</p>
+            <p class="testimonial-author" id="testimonial-author">- Trần Xuân Hiếu</p>
         </div>
     </div>
 
@@ -322,9 +322,9 @@
                 </div>
             </div>
             <div class="highlight-content">
-                <h2 class="highlight-title">For Patients</h2>
+                <h2 class="highlight-title">Dành cho bệnh nhân</h2>
                 <p class="highlight-text">
-                    Take control of your healthcare journey with easy appointment booking, instant consultations, and access to your records 24/7.
+                    Kiểm soát hành trình chăm sóc sức khỏe của bạn bằng cách đặt lịch hẹn dễ dàng, tư vấn tức thì và truy cập hồ sơ 24/7.
                 </p>
             </div>
         </div>
@@ -333,9 +333,9 @@
     <div class="highlight-sections" data-aos="fade-left">
         <div class="highlight-card">
             <div class="highlight-content">
-                <h2 class="highlight-title">For Healthcare Providers</h2>
+                <h2 class="highlight-title">Dành cho nhà cung cấp dịch vụ chăm sóc sức khỏe</h2>
                 <p class="highlight-text">
-                    Join our network and reach more patients with flexible scheduling, online tools, and efficient patient management.
+                    Tham gia mạng lưới của chúng tôi và tiếp cận nhiều bệnh nhân hơn với lịch trình linh hoạt, công cụ trực tuyến và quản lý bệnh nhân hiệu quả.
                 </p>
             </div>
             <div class="highlight-image">
@@ -354,9 +354,9 @@
                 </div>
             </div>
             <div class="highlight-content">
-                <h2 class="highlight-title">Innovative Healthcare Solutions</h2>
+                <h2 class="highlight-title">Giải pháp chăm sóc sức khỏe sáng tạo</h2>
                 <p class="highlight-text">
-                    We're revolutionizing healthcare delivery using the latest technology to bring care to everyone.
+                    Chúng tôi đang cách mạng hóa việc cung cấp dịch vụ chăm sóc sức khỏe bằng công nghệ mới nhất để mang lại dịch vụ chăm sóc cho mọi người.
                 </p>
             </div>
         </div>
@@ -384,8 +384,20 @@
     </footer>
 </section>
 
+<button id="chatbot-launcher" class="chatbot-launcher" type="button" aria-label="Open chatbot">Chat</button>
+<div id="chatbot-panel" class="chatbot-panel" aria-live="polite">
+    <div class="chatbot-header">Trợ lý hướng dẫn</div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div id="chatbot-suggestions" class="chatbot-suggestions"></div>
+    <form id="chatbot-form" class="chatbot-input-wrap">
+        <input id="chatbot-input" class="chatbot-input" type="text" placeholder="Nhập câu hỏi..." autocomplete="off">
+        <button class="chatbot-send" type="submit">Gửi</button>
+    </form>
+</div>
+
 <!-- AOS + Carousel Script -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script th:src="@{/js/chatbot.js}"></script>
 <script>
     AOS.init({ once: true, duration: 1000 });
 

@@ -1,250 +1,499 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Doctor Dashboard | PhuongDongCare</title>
+    <title>Bảng điều khiển bác sĩ | PhuongDongCare</title>
     <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #4caf50;
-            --primary-light: #66bb6a;
-            --primary-dark: #388e3c;
-            --secondary: #43a047;
-            --accent: #5cb85c;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg,
-            #ffffff 0%,
-            #e8f5e9 30%,
-            #c8e6c9 70%,
-            #a5d6a7 100%);
-            min-height: 100vh;
-            color: #333;
-            background-attachment: fixed;
-        }
-
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .doctor-header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border-radius: 15px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(5px);
-            background-color: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .header-content {
-            flex: 1;
-        }
-
-        .doctor-header h1 {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .doctor-header p {
-            opacity: 0.8;
-            margin-bottom: 0;
-        }
-
-        .doctor-card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(255,255,255,0.5);
-            margin-bottom: 2rem;
-        }
-
-        .doctor-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
-
-        .card-header {
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-            color: white;
-            padding: 1.5rem;
-            font-weight: 500;
-            font-size: 1.25rem;
-        }
-
-        .card-body {
-            padding: 1.5rem;
-        }
-
-        .btn-doctor {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border: none;
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-            color: white;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
-        }
-
-        .btn-doctor:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
-            color: white;
-            background: linear-gradient(135deg, var(--accent), var(--primary-dark));
-        }
-
-        .btn-logout {
-            background: rgba(255,255,255,0.5);
-            border: 1px solid rgba(255,255,255,0.6);
-            color: white;
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            margin-left: 1rem;
-        }
-
-        .btn-logout:hover {
-            background: rgba(255,255,255,0.7);
-            color: white;
-        }
-
-        .table thead {
-            background: linear-gradient(135deg, var(--secondary), var(--accent));
-            color: white;
-        }
-
-        .table tbody tr:hover {
-            background-color: rgba(67, 160, 71, 0.1);
-        }
-
-        .btn-outline-doctor {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline-doctor:hover {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .badge {
-            padding: 0.5em 0.75em;
-            border-radius: 10px;
-        }
-
-        .badge.bg-warning {
-            background-color: #ffc107 !important;
-        }
-
-        .badge.bg-success {
-            background-color: var(--primary) !important;
-        }
-
-        .badge.bg-danger {
-            background-color: #dc3545 !important;
-        }
-
-        @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 1rem;
-            }
-
-            .doctor-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .btn-logout, .btn-doctor {
-                margin-left: 0;
-                margin-top: 1rem;
-                width: 100%;
-            }
-
-            body {
-                background: linear-gradient(135deg,
-                #ffffff 10%,
-                #e8f5e9 30%,
-                #a5d6a7 70%,
-                #81c784 100%);
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/doctor.css}">
 </head>
 <body>
-<!-- Dashboard Content -->
-<div class="dashboard-container">
-    <div class="doctor-header">
-        <div class="header-content">
-            <h1>Welcome, <span th:text="${doctor.username}"></span></h1>
-            <p>Here's your doctor dashboard with all your appointments and consultations.</p>
-        </div>
-        <div>
-            <a th:href="@{/doctor/profile}" class="btn btn-doctor">Update Profile</a>
-            <a th:href="@{/doctor/logout}" class="btn btn-logout">Logout</a>
-        </div>
-    </div>
+<div class="toast-container-custom" id="toastContainer"></div>
 
-    <div class="doctor-card">
-        <div class="card-header">
-            Upcoming Appointments
+<div class="doctor-shell">
+    <aside class="doctor-sidebar">
+        <a th:href="@{/doctor/dashboard}" class="doctor-brand">
+            <i class="bi bi-heart-pulse"></i>
+            <span>PhuongDongCare Doctor</span>
+        </a>
+
+        <nav class="doctor-nav">
+            <a th:href="@{/doctor/dashboard}" class="doctor-nav-link active">
+                <i class="bi bi-grid"></i> Bảng điều khiển
+            </a>
+            <a th:href="@{/doctor/profile}" class="doctor-nav-link">
+                <i class="bi bi-person-circle"></i> Hồ sơ bác sĩ
+            </a>
+            <a th:href="@{/doctor/reviews}" class="doctor-nav-link">
+                <i class="bi bi-chat-square-quote"></i> Xem đánh giá
+            </a>
+        </nav>
+
+        <div class="doctor-sidebar-footer">
+            <a th:href="@{/doctor/logout}" class="logout-link">
+                <i class="bi bi-box-arrow-right"></i> Đăng xuất
+            </a>
         </div>
-        <div class="card-body">
+    </aside>
+
+    <main class="doctor-main">
+        <header class="doctor-topbar">
+            <div class="d-flex align-items-start gap-3">
+                <div class="doctor-avatar">
+                    <img th:if="${doctor.photoFilename != null and !#strings.isEmpty(doctor.photoFilename)}"
+                         th:src="@{/doctor/photo/{filename}(filename=${doctor.photoFilename})}"
+                         alt="Ảnh bác sĩ">
+                    <span th:if="${doctor.photoFilename == null or #strings.isEmpty(doctor.photoFilename)}"
+                          th:text="${doctor.username != null and #strings.length(doctor.username) > 0 ? #strings.substring(doctor.username, 0, 1).toUpperCase() : 'B'}">
+                        B
+                    </span>
+                </div>
+                <div>
+                    <h1 th:text="'Xin chào, BS. ' + ${doctor.username}">Xin chào, BS. Demo</h1>
+                    <p>
+                        Chuyên khoa: <strong th:text="${doctor.specialization}">Nội tổng quát</strong>
+                        | Phòng khám:
+                        <strong th:text="${doctor.room != null and !#strings.isEmpty(doctor.room) ? doctor.room : 'Chưa cập nhật'}">P.201</strong>
+                    </p>
+                </div>
+            </div>
+            <div class="doctor-chip">
+                <i class="bi bi-bell"></i>
+                <span id="waitingAcknowledgeChip"
+                      th:text="'Chờ xác nhận gọi khám: ' + ${waitingAcknowledgement}">Chờ xác nhận gọi khám: 0</span>
+            </div>
+        </header>
+
+        <div th:if="${msg}" class="msg-box" th:text="${msg}"></div>
+
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <div class="kpi-title">Tổng lịch hẹn</div>
+                <div class="kpi-value" id="kpiTotal" th:text="${#lists.size(appointments)}">0</div>
+                <div class="kpi-meta">Tất cả lịch khám của bác sĩ</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-title">Lịch hẹn hôm nay</div>
+                <div class="kpi-value" id="kpiToday" th:text="${todayAppointments}">0</div>
+                <div class="kpi-meta">Số lịch khám đúng ngày hiện tại</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-title">Đang chờ khám</div>
+                <div class="kpi-value" id="kpiPending" th:text="${pendingAppointments}">0</div>
+                <div class="kpi-meta">Các lịch đang ở trạng thái chờ xử lý</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-title">Đã hoàn thành</div>
+                <div class="kpi-value" id="kpiCompleted" th:text="${completedAppointments}">0</div>
+                <div class="kpi-meta">Các lịch đã hoàn tất khám</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-title">Điểm trung bình</div>
+                <div class="kpi-value"
+                     th:text="${totalReviews > 0 ? (#numbers.formatDecimal(averageRating, 1, 1) + ' / 5') : 'Chưa có'}">0.0 / 5</div>
+                <div class="kpi-meta">Đánh giá từ bệnh nhân</div>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-title">Lượt đánh giá</div>
+                <div class="kpi-value" th:text="${totalReviews}">0</div>
+                <div class="kpi-meta">Tổng số nhận xét đã ghi nhận</div>
+            </article>
+        </section>
+
+        <section class="doctor-panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Danh sách lịch hẹn</h2>
+                    <p class="panel-subtitle">Danh sách được cập nhật tự động theo thời gian thực.</p>
+                </div>
+            </div>
+
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="doctor-table">
                     <thead>
                     <tr>
-                        <th>Patient</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                        <th>Actions</th>
+                        <th>Bệnh nhân</th>
+                        <th>Ngày khám</th>
+                        <th>Giờ khám</th>
+                        <th>Trạng thái</th>
+                        <th>Thông báo gọi khám</th>
+                        <th>Hành động</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    <tr th:each="appointment : ${appointments}">
-                        <td th:text="${appointment.user.fullName}"></td>
-                        <td th:text="${#temporals.format(appointment.date, 'dd-MM-yyyy')}"></td>
-                        <td th:text="${#temporals.format(appointment.time, 'HH:mm')}"></td>
+                    <tbody id="appointmentsTableBody">
+                    <tr th:if="${#lists.isEmpty(appointments)}">
+                        <td colspan="6" class="text-center text-muted">Chưa có lịch hẹn nào.</td>
+                    </tr>
+                    <tr th:each="appointment : ${appointments}" th:attr="data-appointment-id=${appointment.id}">
+                        <td class="patient-cell" th:text="${appointment.user.fullName}">Nguyễn Văn A</td>
+                        <td class="date-cell" th:text="${#temporals.format(appointment.date, 'dd/MM/yyyy')}">01/03/2026</td>
+                        <td class="time-cell" th:text="${#temporals.format(appointment.time, 'HH:mm')}">09:00</td>
                         <td>
-                            <span th:classappend="${appointment.status == 'Pending' ? 'badge bg-warning'
-                                              : appointment.status == 'Confirmed' ? 'badge bg-success'
-                                              : appointment.status == 'Completed' ? 'badge bg-success'
-                                              : 'badge bg-danger'}"
-                                  th:text="${appointment.status}">
+                            <span class="status-pill status-badge"
+                                  th:classappend="${appointment.status == null ? ' status-default' :
+                                                  #strings.equalsIgnoreCase(appointment.status, 'Pending') ? ' status-pending' :
+                                                  #strings.equalsIgnoreCase(appointment.status, 'Confirmed') ? ' status-confirmed' :
+                                                  #strings.equalsIgnoreCase(appointment.status, 'Completed') ? ' status-completed' :
+                                                  #strings.equalsIgnoreCase(appointment.status, 'Cancelled') ? ' status-cancelled' : ' status-default'}"
+                                  th:text="${appointment.status != null ? appointment.status : 'Chưa cập nhật'}">
+                                Pending
                             </span>
                         </td>
-                        <td>
-                            <a th:href="@{/consultations/add/{appointmentId}(appointmentId=${appointment.id})}"
-                               class="btn btn-sm btn-outline-doctor">Add Consultation</a>
-                            <form th:action="@{/doctor/appointments/delete/{id}(id=${appointment.id})}" method="post" style="display:inline;">
-                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                            </form>
+                        <td class="notify-cell">
+                            <span th:if="${appointment.called != null and appointment.called}" class="notify-pill notify-called">Đã gọi</span>
+                            <span th:if="${appointment.called != null and appointment.called and (appointment.callAcknowledged == null or !appointment.callAcknowledged)}"
+                                  class="notify-pill notify-wait">Bệnh nhân chưa xác nhận</span>
+                            <span th:if="${appointment.called != null and appointment.called and appointment.callAcknowledged != null and appointment.callAcknowledged}"
+                                  class="notify-pill notify-ok">Bệnh nhân đã xem</span>
+                            <span th:if="${appointment.called == null or !appointment.called}" class="text-muted">Chưa gọi</span>
+                        </td>
+                        <td class="action-cell">
+                            <div class="action-group">
+                                <a th:href="@{/consultations/add/{appointmentId}(appointmentId=${appointment.id})}" class="btn-soft">
+                                    <i class="bi bi-file-earmark-medical"></i> Kê đơn
+                                </a>
+                                <button
+                                        th:if="${appointment.status != null and !#strings.equalsIgnoreCase(appointment.status, 'Completed') and !#strings.equalsIgnoreCase(appointment.status, 'Cancelled')}"
+                                        type="button"
+                                        class="btn-call call-btn"
+                                        th:attr="data-id=${appointment.id}">
+                                    <i class="bi bi-megaphone"></i> Gọi bệnh nhân
+                                </button>
+                                <form th:action="@{/doctor/appointments/delete/{id}(id=${appointment.id})}" method="post" style="display:inline;">
+                                    <button type="submit" class="btn-danger-soft"
+                                            onclick="return confirm('Bạn có chắc muốn xóa lịch hẹn này không?');">
+                                        <i class="bi bi-trash3"></i> Xóa
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <section class="doctor-panel review-panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Đánh giá gần đây từ bệnh nhân</h2>
+                    <p class="panel-subtitle">Theo dõi phản hồi để cải thiện chất lượng tư vấn và khám bệnh.</p>
+                </div>
+            </div>
+
+            <div th:if="${totalReviews > 0}" class="review-summary">
+                <div class="review-summary-score" th:text="${#numbers.formatDecimal(averageRating, 1, 1)} + ' / 5'">4.8 / 5</div>
+                <div class="review-summary-count" th:text="${totalReviews} + ' lượt đánh giá'">12 lượt đánh giá</div>
+            </div>
+
+            <div th:if="${recentReviews != null and !#lists.isEmpty(recentReviews)}" class="review-list">
+                <article class="review-item" th:each="review : ${recentReviews}">
+                    <div class="review-item-header">
+                        <strong th:text="${review.user != null ? review.user.fullName : 'Bệnh nhân'}">Bệnh nhân A</strong>
+                        <span class="review-date"
+                              th:text="${review.createdAt != null ? #temporals.format(review.createdAt, 'dd/MM/yyyy HH:mm') : ''}">03/03/2026 10:00</span>
+                    </div>
+                    <div class="review-stars-inline">
+                        <i th:each="i : ${#numbers.sequence(1,5)}"
+                           class="bi"
+                           th:classappend="${i <= review.rating ? ' bi-star-fill text-warning' : ' bi-star text-muted'}"></i>
+                    </div>
+                    <p class="review-comment"
+                       th:text="${review.comment != null and !#strings.isEmpty(review.comment) ? review.comment : 'Không có nhận xét chi tiết.'}">
+                        Dịch vụ tốt.
+                    </p>
+                </article>
+            </div>
+
+            <div th:if="${recentReviews == null or #lists.isEmpty(recentReviews)}" class="text-muted">
+                Chưa có nhận xét nào từ bệnh nhân.
+            </div>
+        </section>
+    </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const toastContainer = document.getElementById('toastContainer');
+    const appointmentTableBody = document.getElementById('appointmentsTableBody');
+    const acknowledgedState = new Map();
+    let initialized = false;
+
+    function escapeHtml(text) {
+        if (text === null || text === undefined) {
+            return '';
+        }
+        return String(text)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    function normalizeStatus(status) {
+        return (status || '').toString().trim().toLowerCase();
+    }
+
+    function statusClass(status) {
+        const normalized = normalizeStatus(status);
+        if (normalized === 'pending') return 'status-pending';
+        if (normalized === 'confirmed') return 'status-confirmed';
+        if (normalized === 'completed') return 'status-completed';
+        if (normalized === 'cancelled') return 'status-cancelled';
+        return 'status-default';
+    }
+
+    function playBellSound() {
+        try {
+            const AudioContextRef = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextRef) {
+                return;
+            }
+            const context = new AudioContextRef();
+            const now = context.currentTime;
+            [0, 0.2].forEach(offset => {
+                const oscillator = context.createOscillator();
+                const gain = context.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.value = 880;
+                gain.gain.setValueAtTime(0.0001, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.2, now + offset + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.13);
+                oscillator.connect(gain);
+                gain.connect(context.destination);
+                oscillator.start(now + offset);
+                oscillator.stop(now + offset + 0.14);
+            });
+        } catch (error) {
+        }
+    }
+
+    function showToast(title, message, bgClass) {
+        if (!toastContainer) {
+            return;
+        }
+        const toastElement = document.createElement('div');
+        toastElement.className = `toast align-items-center border-0 text-white ${bgClass || 'bg-success'}`;
+        toastElement.setAttribute('role', 'alert');
+        toastElement.setAttribute('aria-live', 'assertive');
+        toastElement.setAttribute('aria-atomic', 'true');
+        toastElement.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body">
+              <strong>${escapeHtml(title)}</strong><br>
+              ${escapeHtml(message)}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        `;
+        toastContainer.appendChild(toastElement);
+        const toast = new bootstrap.Toast(toastElement, {delay: 4500});
+        toast.show();
+        toastElement.addEventListener('hidden.bs.toast', () => toastElement.remove());
+    }
+
+    function buildNotifyCell(item) {
+        if (!item.called) {
+            return '<span class="text-muted">Chưa gọi</span>';
+        }
+        if (item.callAcknowledged) {
+            return '<span class="notify-pill notify-called">Đã gọi</span><span class="notify-pill notify-ok">Bệnh nhân đã xem</span>';
+        }
+        return '<span class="notify-pill notify-called">Đã gọi</span><span class="notify-pill notify-wait">Bệnh nhân chưa xác nhận</span>';
+    }
+
+    function canCallPatient(status) {
+        const normalized = normalizeStatus(status);
+        return normalized !== 'completed' && normalized !== 'cancelled';
+    }
+
+    function buildActionCell(item) {
+        const consultationLink = `<a href="/consultations/add/${item.id}" class="btn-soft"><i class="bi bi-file-earmark-medical"></i> Kê đơn</a>`;
+        const callButton = canCallPatient(item.status)
+            ? `<button type="button" class="btn-call call-btn" data-id="${item.id}"><i class="bi bi-megaphone"></i> Gọi bệnh nhân</button>`
+            : '';
+        const deleteForm = `<form action="/doctor/appointments/delete/${item.id}" method="post" style="display:inline;"><button type="submit" class="btn-danger-soft"><i class="bi bi-trash3"></i> Xóa</button></form>`;
+        return `<div class="action-group">${consultationLink}${callButton}${deleteForm}</div>`;
+    }
+
+    function createAppointmentRow(item) {
+        const row = document.createElement('tr');
+        row.setAttribute('data-appointment-id', item.id);
+        row.innerHTML = `
+            <td class="patient-cell">${escapeHtml(item.patientName || '')}</td>
+            <td class="date-cell">${escapeHtml(item.date || '')}</td>
+            <td class="time-cell">${escapeHtml(item.time || '')}</td>
+            <td><span class="status-pill status-badge ${statusClass(item.status)}">${escapeHtml(item.status || 'Chưa cập nhật')}</span></td>
+            <td class="notify-cell">${buildNotifyCell(item)}</td>
+            <td class="action-cell">${buildActionCell(item)}</td>
+        `;
+        return row;
+    }
+
+    function recalculateKpi(liveItems) {
+        const items = liveItems || [];
+        const today = new Date();
+        const pad = value => String(value).padStart(2, '0');
+        const todayLabel = `${pad(today.getDate())}/${pad(today.getMonth() + 1)}/${today.getFullYear()}`;
+
+        let todayCount = 0;
+        let pendingCount = 0;
+        let completedCount = 0;
+        let waitingAckCount = 0;
+
+        items.forEach(item => {
+            const status = normalizeStatus(item.status);
+            if ((item.date || '') === todayLabel) {
+                todayCount += 1;
+            }
+            if (status === 'pending') {
+                pendingCount += 1;
+            }
+            if (status === 'completed') {
+                completedCount += 1;
+            }
+            if (item.called && !item.callAcknowledged) {
+                waitingAckCount += 1;
+            }
+        });
+
+        document.getElementById('kpiTotal').textContent = items.length;
+        document.getElementById('kpiToday').textContent = todayCount;
+        document.getElementById('kpiPending').textContent = pendingCount;
+        document.getElementById('kpiCompleted').textContent = completedCount;
+        document.getElementById('waitingAcknowledgeChip').textContent = `Chờ xác nhận gọi khám: ${waitingAckCount}`;
+    }
+
+    function updateDoctorRows(liveItems) {
+        if (!appointmentTableBody) {
+            return;
+        }
+
+        let shouldRing = false;
+        const incomingIds = new Set();
+
+        if (appointmentTableBody.querySelector('tr td[colspan="6"]')) {
+            appointmentTableBody.innerHTML = '';
+        }
+
+        (liveItems || []).forEach(item => {
+            const rowId = String(item.id);
+            incomingIds.add(rowId);
+
+            let row = document.querySelector(`tr[data-appointment-id="${rowId}"]`);
+            if (!row) {
+                row = createAppointmentRow(item);
+                appointmentTableBody.prepend(row);
+                if (initialized) {
+                    showToast('Bạn có lịch hẹn mới', `${item.patientName || 'Bệnh nhân'} vừa đặt lịch ${item.date || ''} ${item.time || ''}.`, 'bg-primary');
+                    shouldRing = true;
+                }
+            }
+
+            const patientCell = row.querySelector('.patient-cell');
+            const dateCell = row.querySelector('.date-cell');
+            const timeCell = row.querySelector('.time-cell');
+            if (patientCell) patientCell.textContent = item.patientName || '';
+            if (dateCell) dateCell.textContent = item.date || '';
+            if (timeCell) timeCell.textContent = item.time || '';
+
+            const statusBadge = row.querySelector('.status-badge');
+            if (statusBadge) {
+                statusBadge.className = `status-pill status-badge ${statusClass(item.status)}`;
+                statusBadge.textContent = item.status || 'Chưa cập nhật';
+            }
+
+            const notifyCell = row.querySelector('.notify-cell');
+            if (notifyCell) {
+                notifyCell.innerHTML = buildNotifyCell(item);
+            }
+
+            const actionCell = row.querySelector('.action-cell');
+            if (actionCell) {
+                actionCell.innerHTML = buildActionCell(item);
+            }
+
+            const previousAck = acknowledgedState.get(item.id);
+            if (initialized && previousAck === false && item.callAcknowledged === true) {
+                showToast('Bệnh nhân đã xác nhận', `${item.patientName || 'Bệnh nhân'} đã xem thông báo vào khám.`, 'bg-success');
+                shouldRing = true;
+            }
+
+            acknowledgedState.set(item.id, Boolean(item.callAcknowledged));
+        });
+
+        appointmentTableBody.querySelectorAll('tr[data-appointment-id]').forEach(row => {
+            const rowId = row.getAttribute('data-appointment-id');
+            if (!incomingIds.has(String(rowId))) {
+                acknowledgedState.delete(Number(rowId));
+                row.remove();
+            }
+        });
+
+        if (!appointmentTableBody.querySelector('tr[data-appointment-id]')) {
+            appointmentTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Chưa có lịch hẹn nào.</td></tr>';
+        }
+
+        recalculateKpi(liveItems);
+
+        if (shouldRing) {
+            playBellSound();
+        }
+        initialized = true;
+    }
+
+    async function pollDoctorLiveData() {
+        try {
+            const response = await fetch(`/doctor/appointments/live?_=${Date.now()}`, {
+                cache: 'no-store'
+            });
+            if (!response.ok) {
+                return;
+            }
+            const data = await response.json();
+            updateDoctorRows(data);
+        } catch (error) {
+        }
+    }
+
+    document.addEventListener('click', async (event) => {
+        const callBtn = event.target.closest('.call-btn');
+        if (!callBtn) {
+            return;
+        }
+
+        const appointmentId = callBtn.getAttribute('data-id');
+        if (!appointmentId) {
+            return;
+        }
+
+        callBtn.disabled = true;
+        try {
+            const response = await fetch(`/doctor/appointments/call/${appointmentId}/json?_=${Date.now()}`, {
+                method: 'POST',
+                cache: 'no-store'
+            });
+            const data = await response.json();
+            if (data && data.success) {
+                showToast('Đã gọi bệnh nhân', data.message || 'Đã gửi thông báo vào khám.', 'bg-primary');
+                playBellSound();
+            } else {
+                showToast('Không thể gọi bệnh nhân', (data && data.message) || 'Vui lòng thử lại.', 'bg-danger');
+            }
+            await pollDoctorLiveData();
+        } catch (error) {
+            showToast('Lỗi kết nối', 'Không thể gọi bệnh nhân lúc này.', 'bg-danger');
+        } finally {
+            callBtn.disabled = false;
+        }
+    });
+
+    pollDoctorLiveData();
+    setInterval(pollDoctorLiveData, 3000);
+</script>
 </body>
 </html>

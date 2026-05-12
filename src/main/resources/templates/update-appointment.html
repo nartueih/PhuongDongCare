@@ -1,30 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Update Appointment | PhuongDongCare</title>
+  <title>Cập nhật lịch hẹn | PhuongDongCare</title>
   <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #e6a67d;
-      --primary-light: #e8b895;
       --primary-dark: #c4875e;
-      --secondary: #d29872;
-      --accent: #d9a08c;
       --success: #28a745;
       --success-dark: #218838;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg,
-      #ffffff 0%,
-      #f5e9e0 30%,
-      #e8cfbf 70%,
-      #e6c4b0 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f5e9e0 30%, #e8cfbf 70%, #e6c4b0 100%);
       min-height: 100vh;
       color: #333;
       background-attachment: fixed;
@@ -37,16 +30,15 @@
     .appointment-card {
       border: none;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.92);
       padding: 2rem;
-      max-width: 500px;
+      max-width: 560px;
       width: 100%;
     }
 
     .appointment-card h2 {
-      color: var(--success); /* Changed to green */
+      color: var(--success);
       font-weight: 600;
       text-align: center;
       margin-bottom: 1.5rem;
@@ -55,90 +47,144 @@
     .form-label {
       font-weight: 500;
       color: var(--primary-dark);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .form-control, .form-select {
+    .form-control,
+    .form-select {
       border-radius: 8px;
       padding: 0.75rem;
-      border: 1px solid rgba(0,0,0,0.1);
-      margin-bottom: 1rem;
-    }
-
-    .form-control:focus, .form-select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 0.25rem rgba(230, 166, 125, 0.25);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      margin-bottom: 0.4rem;
     }
 
     .btn-update {
-      background: linear-gradient(135deg, var(--success), var(--success-dark)); /* Changed to green */
+      background: linear-gradient(135deg, var(--success), var(--success-dark));
       border: none;
       border-radius: 8px;
       padding: 0.75rem 1.5rem;
-      color: white;
+      color: #fff;
       font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
       width: 100%;
+      margin-top: 0.5rem;
     }
 
     .btn-update:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
-      color: white;
+      color: #fff;
       background: linear-gradient(135deg, var(--success-dark), #1e7e34);
     }
 
     .btn-cancel {
-      background: rgba(255,255,255,0.5);
-      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       color: var(--primary-dark);
       border-radius: 8px;
       padding: 0.75rem 1.5rem;
       font-weight: 500;
-      transition: all 0.3s ease;
-      margin-top: 1rem;
+      margin-top: 0.8rem;
       width: 100%;
-    }
-
-    .btn-cancel:hover {
-      background: rgba(255,255,255,0.7);
-      color: var(--primary-dark);
-    }
-
-    @media (max-width: 576px) {
-      body {
-        padding: 1rem;
-      }
     }
   </style>
 </head>
 <body>
 
 <div class="appointment-card">
-  <h2>Update Appointment</h2>
+  <h2>Cập nhật buổi tư vấn</h2>
+
+  <div class="alert alert-warning" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+  <div class="alert alert-info" th:if="${suggestedTime}">
+    Khung giờ trống kế tiếp gợi ý: <strong th:text="${suggestedTime}"></strong>.
+  </div>
+
   <form th:action="@{/appointments/update/{id}(id=${appointment.id})}" method="post">
+    <input type="hidden" id="doctorId" th:value="${appointment.doctor.id}">
+    <input type="hidden" id="appointmentId" th:value="${appointment.id}">
+
     <div class="mb-3">
-      <label class="form-label">Date:</label>
-      <input type="date" class="form-control" name="date" th:value="${appointment.date}" required>
+      <label class="form-label" for="date">Ngày hẹn</label>
+      <input id="date" type="date" class="form-control" name="date" th:value="${selectedDate}" required>
     </div>
+
     <div class="mb-3">
-      <label class="form-label">Time:</label>
-      <input type="time" class="form-control" name="time" th:value="${appointment.time}" required>
+      <label class="form-label" for="time">Giờ hẹn</label>
+      <input id="time" type="time" class="form-control" name="time"
+             th:value="${selectedTime}" min="08:00" max="17:00" step="3600" required>
+      <small id="slotHint" class="form-text text-muted">
+        Mỗi lịch hẹn kéo dài 1 giờ. Khung giờ làm việc: 08:00 - 17:00.
+      </small>
     </div>
+
     <div class="mb-3">
-      <label class="form-label">Status:</label>
-      <select class="form-select" name="status">
-        <option th:value="Scheduled" th:selected="${appointment.status == 'Scheduled'}">Scheduled</option>
-        <option th:value="Completed" th:selected="${appointment.status == 'Completed'}">Completed</option>
-        <option th:value="Cancelled" th:selected="${appointment.status == 'Cancelled'}">Cancelled</option>
+      <label class="form-label" for="status">Trạng thái</label>
+      <select id="status" class="form-select" name="status">
+        <option value="Scheduled" th:selected="${selectedStatus == 'Scheduled'}">Đã đặt lịch</option>
+        <option value="Completed" th:selected="${selectedStatus == 'Completed'}">Đã hoàn thành</option>
+        <option value="Cancelled" th:selected="${selectedStatus == 'Cancelled'}">Đã hủy</option>
       </select>
     </div>
-    <button type="submit" class="btn btn-update">Update Appointment</button>
-    <a th:href="@{/dashboard}" class="btn btn-cancel">Cancel</a>
+
+    <button type="submit" class="btn btn-update">Cập nhật</button>
+    <a th:href="@{/dashboard}" class="btn btn-cancel">Quay lại</a>
   </form>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const dateInput = document.getElementById('date');
+  const timeInput = document.getElementById('time');
+  const doctorId = document.getElementById('doctorId').value;
+  const appointmentId = document.getElementById('appointmentId').value;
+  const slotHint = document.getElementById('slotHint');
+
+  function getTodayIsoDate() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${now.getFullYear()}-${month}-${day}`;
+  }
+
+  dateInput.min = getTodayIsoDate();
+
+  async function checkNextAvailableSlot() {
+    if (!dateInput.value || !timeInput.value) {
+      return;
+    }
+
+    const params = new URLSearchParams({
+      doctorId: doctorId,
+      date: dateInput.value,
+      time: timeInput.value,
+      excludeAppointmentId: appointmentId
+    });
+
+    try {
+      const response = await fetch(`/appointments/next-available?${params.toString()}`);
+      if (!response.ok) {
+        slotHint.className = 'form-text text-danger';
+        slotHint.textContent = 'Không thể kiểm tra lịch trống lúc này.';
+        return;
+      }
+
+      const data = await response.json();
+      if (data.available) {
+        slotHint.className = 'form-text text-success';
+        slotHint.textContent = `Khung giờ ${data.suggestedTime} đang trống.`;
+      } else if (data.suggestedTime) {
+        slotHint.className = 'form-text text-warning';
+        slotHint.textContent = `Giờ này đã có lịch. Gợi ý giờ trống gần nhất: ${data.suggestedTime}.`;
+      } else {
+        slotHint.className = 'form-text text-danger';
+        slotHint.textContent = data.message || 'Hôm nay bác sĩ đã kín lịch.';
+      }
+    } catch (error) {
+      slotHint.className = 'form-text text-danger';
+      slotHint.textContent = 'Không thể kiểm tra lịch trống lúc này.';
+    }
+  }
+
+  dateInput.addEventListener('change', checkNextAvailableSlot);
+  timeInput.addEventListener('change', checkNextAvailableSlot);
+  window.addEventListener('DOMContentLoaded', checkNextAvailableSlot);
+</script>
 </body>
 </html>

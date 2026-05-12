@@ -2,6 +2,7 @@ package tn.pi.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -22,10 +23,24 @@ public class Appointment {
     @OneToOne(mappedBy = "appointment", cascade = CascadeType.ALL, orphanRemoval = true)
     private Consultation consultation;
 
+    @OneToOne(mappedBy = "appointment", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Review review;
+
     private LocalDate date;
     private LocalTime time;
     private String status;
     private Double price;
+    private Boolean called = false;
+    private Boolean callAcknowledged = false;
+    private LocalDateTime calledAt;
+    private Boolean resultAcknowledged = false;
+    private LocalDateTime resultReadyAt;
+
+    @Column(length = 500)
+    private String callMessage;
+
+    @Column(length = 500)
+    private String resultMessage;
 
     public Appointment() {}
 
@@ -92,6 +107,70 @@ public class Appointment {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+
+    public Boolean getCalled() {
+        return called;
+    }
+
+    public void setCalled(Boolean called) {
+        this.called = called;
+    }
+
+    public Boolean getCallAcknowledged() {
+        return callAcknowledged;
+    }
+
+    public void setCallAcknowledged(Boolean callAcknowledged) {
+        this.callAcknowledged = callAcknowledged;
+    }
+
+    public LocalDateTime getCalledAt() {
+        return calledAt;
+    }
+
+    public void setCalledAt(LocalDateTime calledAt) {
+        this.calledAt = calledAt;
+    }
+
+    public String getCallMessage() {
+        return callMessage;
+    }
+
+    public void setCallMessage(String callMessage) {
+        this.callMessage = callMessage;
+    }
+
+    public Boolean getResultAcknowledged() {
+        return resultAcknowledged;
+    }
+
+    public void setResultAcknowledged(Boolean resultAcknowledged) {
+        this.resultAcknowledged = resultAcknowledged;
+    }
+
+    public LocalDateTime getResultReadyAt() {
+        return resultReadyAt;
+    }
+
+    public void setResultReadyAt(LocalDateTime resultReadyAt) {
+        this.resultReadyAt = resultReadyAt;
+    }
+
+    public String getResultMessage() {
+        return resultMessage;
+    }
+
+    public void setResultMessage(String resultMessage) {
+        this.resultMessage = resultMessage;
+    }
+
+    public Review getReview() {
+        return review;
+    }
+
+    public void setReview(Review review) {
+        this.review = review;
     }
 
 

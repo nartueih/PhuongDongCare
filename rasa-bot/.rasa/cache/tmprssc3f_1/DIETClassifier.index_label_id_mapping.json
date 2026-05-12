@@ -1,0 +1,9 @@
+{
+  "0": "ask_book_appointment",
+  "1": "ask_contact",
+  "2": "ask_login",
+  "3": "ask_register_doctor",
+  "4": "ask_register_patient",
+  "5": "goodbye",
+  "6": "greet"
+}

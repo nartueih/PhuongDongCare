@@ -93,7 +93,7 @@
     <div class="row justify-content-center">
       <div class="col-md-6">
         <div class="card">
-          <div class="card-header">Doctor Login</div>
+          <div class="card-header">Trang đăng nhập dành cho bác sĩ</div>
           <div class="card-body">
 
             <div th:if="${msg}" th:class="${msg.contains('successful') ? 'alert-success' : 'alert-danger'}">
@@ -111,11 +111,11 @@
                 <input type="password" name="password" class="form-control" placeholder="Enter password" required>
               </div>
 
-              <button class="btn btn-primary w-100" type="submit">Login</button>
+              <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
             </form>
 
             <div class="text-center mt-3">
-              <p>Don't have an account? <a th:href="@{/doctor/register}">Register here</a></p>
+              <p>Bạn chưa có tài khoản? <a th:href="@{/doctor/register}">Đăng kí ngay tại đây</a></p>
             </div>
           </div>
         </div>

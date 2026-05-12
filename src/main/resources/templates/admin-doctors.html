@@ -1,201 +1,143 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Admin Doctors | PhuongDongCare</title>
-  <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #8a89e8;
-      --primary-light: #afaef5;
-      --primary-dark: #8981db;
-      --secondary: #9392d1;
-      --accent: #a38ced;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg,
-      #ffffff 0%,
-      #edf1f4 30%,
-      #c7c7ea 70%,
-      #ccbfed 100%);
-      min-height: 100vh;
-      color: #333;
-      background-attachment: fixed;
-    }
-
-    .dashboard-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .admin-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      border-radius: 15px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      backdrop-filter: blur(5px);
-      background-color: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .admin-card {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255,255,255,0.5);
-      overflow: hidden;
-    }
-
-    .card-header {
-      background: linear-gradient(135deg, var(--secondary), var(--accent));
-      color: white;
-      padding: 1.5rem;
-      font-weight: 500;
-      font-size: 1.25rem;
-      border-radius: 12px 12px 0 0 !important;
-    }
-
-    .card-body {
-      padding: 2rem;
-    }
-
-    .table {
-      margin-top: 1rem;
-      border-collapse: separate;
-      border-spacing: 0 10px;
-    }
-
-    .table th {
-      background-color: var(--primary-light);
-      color: white;
-      font-weight: 500;
-      border: none;
-    }
-
-    .table td {
-      background-color: rgba(255,255,255,0.8);
-      vertical-align: middle;
-    }
-
-    .table tr {
-      transition: all 0.3s ease;
-    }
-
-    .table tr:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    .btn-danger {
-      background: linear-gradient(135deg, #ff6b6b, #ff5252);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(255,107,107,0.3);
-    }
-
-    .btn-danger:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(255,107,107,0.4);
-      background: linear-gradient(135deg, #ff5252, #ff3547);
-    }
-
-    .btn-return {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border: none;
-      border-radius: 8px;
-      padding: 10px 20px;
-      color: white;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(138, 137, 232, 0.3);
-      margin-top: 1.5rem;
-    }
-
-    .btn-return:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(138, 137, 232, 0.4);
-      background: linear-gradient(135deg, var(--accent), var(--primary-dark));
-    }
-
-    @media (max-width: 768px) {
-      .dashboard-container {
-        padding: 1rem;
-      }
-
-      body {
-        background: linear-gradient(135deg,
-        #ffffff 10%,
-        #edf1f4 30%,
-        #bfbfe6 70%,
-        #b9a9e3 100%);
-      }
-
-      .table-responsive {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .table td, .table th {
-        white-space: nowrap;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý bác sĩ | PhuongDongCare</title>
+    <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 <body>
-<!-- Main Content -->
-<div class="dashboard-container">
-  <div class="admin-header">
-    <h1>Doctors Management</h1>
-  </div>
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <a th:href="@{/admin/dashboard}" class="admin-brand">
+            <i class="bi bi-hospital"></i>
+            <span>PhuongDongCare Admin</span>
+        </a>
+        <nav class="admin-nav">
+            <a th:href="@{/admin/dashboard}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-grid"></i>Tổng quan</span>
+            </a>
+            <a th:href="@{/admin/users}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-people"></i>Người dùng</span>
+                <span class="admin-nav-badge" th:text="${navUsersCount}">0</span>
+            </a>
+            <a th:href="@{/admin/doctors}" class="admin-nav-link active">
+                <span class="admin-nav-title"><i class="bi bi-person-badge"></i>Bác sĩ</span>
+                <span class="admin-nav-badge" th:text="${navDoctorsCount}">0</span>
+            </a>
+            <a th:href="@{/admin/appointments}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-calendar-check"></i>Lịch hẹn</span>
+                <span class="admin-nav-badge" th:text="${navAppointmentsCount}">0</span>
+            </a>
+            <a th:href="@{/admin/reviews}" class="admin-nav-link">
+                <span class="admin-nav-title"><i class="bi bi-star-half"></i>Quản lý đánh giá</span>
+                <span class="admin-nav-badge" th:text="${navReviewsCount}">0</span>
+            </a>
+        </nav>
+        <div class="admin-sidebar-footer">
+            <a th:href="@{/admin/logout}" class="logout-link">
+                <i class="bi bi-box-arrow-right"></i>Đăng xuất
+            </a>
+        </div>
+    </aside>
 
-  <div class="admin-card">
-    <div class="card-header">
-      <h3 class="mb-0">All Registered Doctors</h3>
-    </div>
-    <div class="card-body">
-      <div class="table-responsive">
-        <table class="table table-hover">
-          <thead>
-          <tr>
-            <th>ID</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Specialization</th>
-            <th>Actions</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr th:each="doctor : ${doctors}">
-            <td th:text="${doctor.id}"></td>
-            <td th:text="${doctor.username}"></td>
-            <td th:text="${doctor.email}"></td>
-            <td th:text="${doctor.specialization}"></td>
-            <td>
-              <form th:action="@{/admin/doctors/delete}" method="post">
-                <input type="hidden" name="id" th:value="${doctor.id}">
-                <button type="submit" class="btn btn-danger">Delete</button>
-              </form>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-      <a th:href="@{/admin/dashboard}" class="btn btn-return">Return to Dashboard</a>
-    </div>
-  </div>
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <h1>Quản lý bác sĩ</h1>
+                <p>Phê duyệt và theo dõi trạng thái làm việc của đội ngũ bác sĩ.</p>
+            </div>
+            <div class="topbar-chip">
+                <i class="bi bi-person-badge-fill"></i>
+                <span th:text="'Tổng bác sĩ: ' + ${#lists.size(doctors)}">Tổng bác sĩ: 0</span>
+            </div>
+        </header>
+
+        <section class="admin-panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Danh sách bác sĩ</h2>
+                    <p class="panel-subtitle">Cập nhật trạng thái và quản lý thông tin hồ sơ bác sĩ.</p>
+                </div>
+                <div class="page-actions">
+                    <a th:href="@{/admin/dashboard}" class="btn-soft-primary">
+                        <i class="bi bi-arrow-left"></i> Quay lại tổng quan
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Email</th>
+                        <th>Chuyên khoa</th>
+                        <th>Phòng khám</th>
+                        <th>Trạng thái hiện tại</th>
+                        <th>Quản lý trạng thái</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(doctors)}">
+                        <td colspan="7" class="text-center text-muted">Chưa có dữ liệu bác sĩ.</td>
+                    </tr>
+                    <tr th:each="doctor : ${doctors}">
+                        <td th:text="${doctor.id}">1</td>
+                        <td th:text="${doctor.username}">bs.a</td>
+                        <td th:text="${doctor.email}">bs@gmail.com</td>
+                        <td th:text="${doctor.specialization != null ? doctor.specialization : 'Chưa cập nhật'}">Nội tổng quát</td>
+                        <td th:text="${doctor.room != null and !#strings.isEmpty(doctor.room) ? doctor.room : 'Chưa cập nhật'}">P.201</td>
+                        <td>
+                            <span th:if="${doctor.employmentStatus == null or doctor.employmentStatus.name() == 'CHO_DUYET'}"
+                                  class="doctor-status doctor-waiting">Chờ duyệt</span>
+                            <span th:if="${doctor.employmentStatus != null and doctor.employmentStatus.name() == 'DANG_HOAT_DONG'}"
+                                  class="doctor-status doctor-active">Đang hoạt động</span>
+                            <span th:if="${doctor.employmentStatus != null and doctor.employmentStatus.name() == 'NGHI_VIEC'}"
+                                  class="doctor-status doctor-inactive">Nghỉ việc</span>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/doctors/status}" method="post" class="inline-form">
+                                <input type="hidden" name="id" th:value="${doctor.id}">
+                                <select name="status" class="form-select form-select-sm">
+                                    <option value="CHO_DUYET"
+                                            th:selected="${doctor.employmentStatus == null or doctor.employmentStatus.name() == 'CHO_DUYET'}">
+                                        Chờ duyệt
+                                    </option>
+                                    <option value="DANG_HOAT_DONG"
+                                            th:selected="${doctor.employmentStatus != null and doctor.employmentStatus.name() == 'DANG_HOAT_DONG'}">
+                                        Đang hoạt động
+                                    </option>
+                                    <option value="NGHI_VIEC"
+                                            th:selected="${doctor.employmentStatus != null and doctor.employmentStatus.name() == 'NGHI_VIEC'}">
+                                        Nghỉ việc
+                                    </option>
+                                </select>
+                                <button type="submit" class="btn-soft-primary">
+                                    <i class="bi bi-check2-circle"></i> Cập nhật
+                                </button>
+                            </form>
+
+                            <form th:action="@{/admin/doctors/delete}" method="post">
+                                <input type="hidden" name="id" th:value="${doctor.id}">
+                                <button type="submit"
+                                        class="btn-soft-danger"
+                                        onclick="return confirm('Bạn có chắc muốn xóa bác sĩ này không?');">
+                                    <i class="bi bi-trash3"></i> Xóa
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

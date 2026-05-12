@@ -134,34 +134,35 @@
       <form th:action="@{/consultations/save}" th:object="${consultation}" method="post">
         <input type="hidden" th:field="*{appointment.id}" />
         <div class="mb-3">
-          <label class="form-label">Patient Name</label>
+          <label class="form-label">Tên bệnh nhân</label>
           <input type="text" class="form-control" th:value="${userFullName}" readonly />
         </div>
 
         <div class="mb-3">
-          <label for="diagnosis" class="form-label">Diagnosis</label>
+          <label for="diagnosis" class="form-label">Chuẩn đoán</label>
           <textarea class="form-control" id="diagnosis" th:field="*{diagnosis}" rows="3" required></textarea>
         </div>
 
         <div class="mb-3">
-          <label for="prescription" class="form-label">Prescription</label>
+          <label for="prescription" class="form-label">Đơn thuốc</label>
           <textarea class="form-control" id="prescription" th:field="*{prescription}" rows="3" required></textarea>
         </div>
 
         <div class="mb-3">
-          <label for="notes" class="form-label">Notes</label>
+          <label for="notes" class="form-label">Ghi chú</label>
           <textarea class="form-control" id="notes" th:field="*{notes}" rows="3"></textarea>
         </div>
 
         <div class="mb-3">
-          <label for="price" class="form-label">Price ($)</label>
-          <input type="number" class="form-control" id="price" th:field="*{price}" required step="0.01" min="0"/>
+          <label for="price" class="form-label">Đơn giá (VNĐ)</label>
+          <input type="number" class="form-control" id="price" th:field="*{price}" required step="1000" min="0"/>
+          <small class="text-muted">Ví dụ: 300000 (tương đương 300.000 VNĐ).</small>
         </div>
 
         <div class="d-flex flex-column">
-          <button type="submit" class="btn btn-save">Save Consultation</button>
+          <button type="submit" class="btn btn-save">Lưu tư vấn</button>
           <a th:href="@{/doctor/dashboard}" class="btn btn-return mt-2">
-            Return to Dashboard
+            Quay lại
           </a>
         </div>
       </form>

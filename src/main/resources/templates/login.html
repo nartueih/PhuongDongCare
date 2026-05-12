@@ -3,7 +3,7 @@
       th:replace="~{base :: layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <title>Đăng nhập</title>
     <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
 </head>
 <body>
@@ -43,11 +43,6 @@
             box-shadow: 0 0 0 0.25rem rgba(26, 136, 255, 0.25);
         }
 
-        .form-control::placeholder {
-            color: var(--blue-4);
-            opacity: 0.7;
-        }
-
         .btn-primary {
             background: linear-gradient(90deg, var(--blue-5), var(--blue-6));
             border: none;
@@ -60,12 +55,6 @@
         .btn-primary:hover {
             background: linear-gradient(90deg, var(--blue-6), var(--blue-5));
             transform: translateY(-2px);
-        }
-
-        label {
-            font-weight: 500;
-            color: var(--blue-6);
-            margin-bottom: 0.5rem;
         }
 
         .alert-danger {
@@ -93,29 +82,33 @@
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="card">
-                    <div class="card-header">Login</div>
+                    <div class="card-header">Đăng nhập hệ thống</div>
                     <div class="card-body">
 
-                        <div th:if="${msg}" th:class="${msg.contains('successful') ? 'alert-success' : 'alert-danger'}">
-                            <p th:text="${msg}"></p>
+                        <div th:if="${msg}"
+                             th:class="${#strings.toLowerCase(msg).contains('thành công') or #strings.toLowerCase(msg).contains('successful') ? 'alert-success' : 'alert-danger'}">
+                            <p class="mb-0" th:text="${msg}"></p>
                         </div>
+
+                      
 
                         <form th:action="@{/signin}" method="post">
                             <div class="mb-3">
                                 <label>Email</label>
-                                <input type="email" name="email" class="form-control" placeholder="Enter email" required>
+                                <input type="email" name="email" class="form-control" placeholder="Nhập email" required>
                             </div>
 
                             <div class="mb-3">
-                                <label>Password</label>
-                                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                                <label>Mật khẩu</label>
+                                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
                             </div>
 
-                            <button class="btn btn-primary w-100" type="submit">Login</button>
+                            <button class="btn btn-primary w-100" type="submit">Đăng nhập</button>
                         </form>
 
                         <div class="text-center mt-3">
-                            <p>Don't have an account? <a th:href="@{/register}">Register here</a></p>
+                            <p class="mb-1">Chưa có tài khoản bệnh nhân? <a th:href="@{/register}">Đăng ký bệnh nhân</a></p>
+                            <p class="mb-0">Muốn đăng ký bác sĩ? <a th:href="@{/doctor/register}">Đăng ký bác sĩ</a></p>
                         </div>
                     </div>
                 </div>

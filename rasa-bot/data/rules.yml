@@ -1,0 +1,52 @@
+version: "3.1"
+
+rules:
+  - rule: Say hello
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Register patient guidance
+    steps:
+      - intent: ask_register_patient
+      - action: utter_register_patient
+
+  - rule: Register doctor guidance
+    steps:
+      - intent: ask_register_doctor
+      - action: utter_register_doctor
+
+  - rule: Login guidance
+    steps:
+      - intent: ask_login
+      - action: utter_login
+
+  - rule: Book appointment guidance
+    steps:
+      - intent: ask_book_appointment
+      - action: utter_book_appointment
+
+  - rule: Contact guidance
+    steps:
+      - intent: ask_contact
+      - action: utter_contact
+
+  - rule: Working hours guidance
+    steps:
+      - intent: ask_working_hours
+      - action: utter_working_hours
+
+  - rule: Out of scope guidance
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  - rule: Goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_fallback

@@ -3,7 +3,7 @@
       th:replace="~{base :: layout(~{::section})}">
 <head>
     <meta charset="UTF-8">
-    <title>Register Page</title>
+    <title>Đăng kí</title>
     <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
 </head>
 <body>
@@ -94,7 +94,7 @@
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="card">
-                    <div class="card-header">Patient Registration</div>
+                    <div class="card-header">Bệnh nhân đăng kí</div>
 
                     <th:block th:if="${msg}">
                         <p class="text-center text-success mt-3">[[${msg}]]</p>
@@ -103,7 +103,7 @@
                     <div class="card-body">
                         <form th:action="@{/createUser}" th:object="${user}" method="post">
                             <div class="mb-3">
-                                <label>Full Name</label>
+                                <label>Họ và tên</label>
                                 <input type="text" th:field="*{fullName}" class="form-control" placeholder="Enter full name" required />
                                 <small class="text-danger" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></small>
                             </div>
@@ -115,37 +115,37 @@
                             </div>
 
                             <div class="mb-3">
-                                <label>Password</label>
+                                <label>Mật khẩu</label>
                                 <input type="password" th:field="*{password}" class="form-control" placeholder="Create password" required />
                                 <small class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
                             </div>
 
                             <div class="mb-3">
-                                <label>Age</label>
+                                <label>Tuổi</label>
                                 <input type="number" th:field="*{age}" class="form-control" placeholder="Enter age" required />
                                 <small class="text-danger" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></small>
                             </div>
 
                             <div class="mb-3">
-                                <label>Date of Birth</label>
+                                <label>Ngày sinh</label>
                                 <input type="date" th:field="*{dob}" class="form-control" required />
                                 <small class="text-danger" th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}"></small>
                             </div>
 
                             <div class="mb-3">
-                                <label>Phone Number</label>
+                                <label>SĐT</label>
                                 <input type="text" th:field="*{phone}" class="form-control" placeholder="Enter phone number" />
                                 <small class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
                             </div>
 
                             <div class="mb-3">
-                                <label>Address</label>
+                                <label>Địa chỉ</label>
                                 <input type="text" th:field="*{address}" class="form-control" placeholder="Enter address" />
                                 <small class="text-danger" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></small>
                             </div>
 
                             <div class="mb-3">
-                                <label>Gender</label>
+                                <label>Giới tính</label>
                                 <div class="mt-2">
                                     <input type="radio" id="male" th:field="*{gender}" value="Male" required />
                                     <label for="male" class="radio-label">Male</label>
@@ -156,9 +156,9 @@
                                 <small class="text-danger" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></small>
                             </div>
 
-                            <button class="btn btn-primary w-100 mt-3">Create Account</button>
+                            <button class="btn btn-primary w-100 mt-3">Tạo tài khoản</button>
                             <div class="text-center mt-3">
-                                <p>Already have an account? <a th:href="@{/login}">Sign in here</a></p>
+                                <p>Bạn đã có tài khoản? <a th:href="@{/login}">Đăng nhập ngay</a></p>
                             </div>
                         </form>
                     </div>

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Payment | PhuongDongCare</title>
+    <meta charset="UTF-8">
+    <title>Thanh toán | PhuongDongCare</title>
     <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -204,28 +205,30 @@
 <div class="dashboard-container">
     <div class="doctor-header">
         <div class="header-content">
-            <h1>Payment for Consultation</h1>
-            <p>Complete the payment process for your consultation</p>
+            <h1>Thanh toán cho buổi tư vấn</h1>
+            <p>Hoàn tất quá trình thanh toán cho buổi tư vấn của bạn</p>
         </div>
         <div>
-            <a th:href="@{/dashboard}" class="btn btn-outline-doctor" style="color: white; border-color: white;">Dashboard</a>
+            <a th:href="@{/dashboard}" class="btn btn-outline-doctor" style="color: white; border-color: white;">Quay lại</a>
         </div>
     </div>
 
     <div class="doctor-card">
         <div class="card-header">
-            Payment Information
+            Thông tin thanh toán
         </div>
         <div class="card-body">
             <div class="details mb-4">
-                <p><strong>Patient:</strong> <span th:text="${consultation.user.fullName}"></span></p>
-                <p><strong>Amount:</strong> <span th:text="${consultation.price}"></span> $</p>
+                <p><strong>Bệnh nhân:</strong> <span th:text="${consultation.user.fullName}"></span></p>
+                <p><strong>Đơn giá:</strong>
+                    <span th:text="${consultation.price != null ? #numbers.formatDecimal(consultation.price, 0, 'COMMA', 0, 'POINT') + ' VNĐ' : '0 VNĐ'}"></span>
+                </p>
             </div>
 
             <form th:action="@{/consultations/process-payment}" method="post">
                 <input type="hidden" name="consultationId" th:value="${consultation.id}">
 
-                <h5 class="mb-3">Select Payment Method:</h5>
+                <h5 class="mb-3">Phương thức thanh toán:</h5>
 
                 <div class="payment-option" onclick="selectPaymentMethod('CARD')">
                     <input type="radio" id="card" name="paymentMethod" value="CARD" required>
@@ -235,7 +238,7 @@
                 <!-- Card Details Section (hidden by default) -->
                 <div class="card-details" id="cardDetails">
                     <div class="form-group">
-                        <label for="cardNumber" class="form-label">Card Number</label>
+                        <label for="cardNumber" class="form-label">Số thẻ</label>
                         <input type="text" class="form-control" id="cardNumber" name="cardNumber"
                                placeholder="1234 5678 9012 3456" pattern="[0-9\s]{16,19}"
                                maxlength="19" oninput="formatCardNumber(this)">
@@ -244,7 +247,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="expiryDate" class="form-label">Expiry Date</label>
+                                <label for="expiryDate" class="form-label">Ngày hết hạn</label>
                                 <input type="text" class="form-control" id="expiryDate" name="expiryDate"
                                        placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
                                        maxlength="5" oninput="formatExpiryDate(this)">
@@ -269,16 +272,16 @@
 
                 <div class="payment-option" onclick="selectPaymentMethod('CASH')">
                     <input type="radio" id="cash" name="paymentMethod" value="CASH">
-                    <label for="cash">Cash</label>
+                    <label for="cash">Tiền mặt</label>
                 </div>
 
                 <div class="payment-option" onclick="selectPaymentMethod('CHECK')">
                     <input type="radio" id="check" name="paymentMethod" value="CHECK">
-                    <label for="check">Check</label>
+                    <label for="check">Thẻ khám bệnh</label>
                 </div>
 
                 <div class="btn-group">
-                    <button type="submit" class="btn btn-doctor">Complete Payment</button>
+                    <button type="submit" class="btn btn-doctor">Hoàn tất thanh toán</button>
                     <a th:href="@{/consultations/view/{id}(id=${consultation.id})}" class="btn btn-outline-doctor">Cancel</a>
                 </div>
             </form>

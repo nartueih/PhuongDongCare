@@ -44,6 +44,12 @@ public class User {
 
     private LocalDate dob;
 
+    @Column(name = "photo_filename")
+    private String photoFilename;
+
+    @Enumerated(EnumType.STRING)
+    private AppRole role = AppRole.PATIENT;
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Appointment> appointments;
 
@@ -131,11 +137,34 @@ public class User {
         this.dob = dob;
     }
 
+    public String getPhotoFilename() {
+        return photoFilename;
+    }
+
+    public void setPhotoFilename(String photoFilename) {
+        this.photoFilename = photoFilename;
+    }
+
     public List<Appointment> getAppointments() {
         return appointments;
     }
 
     public void setAppointments(List<Appointment> appointments) {
         this.appointments = appointments;
+    }
+
+    public AppRole getRole() {
+        return role;
+    }
+
+    public void setRole(AppRole role) {
+        this.role = role;
+    }
+
+    @PrePersist
+    public void prePersist() {
+        if (this.role == null) {
+            this.role = AppRole.PATIENT;
+        }
     }
 }

@@ -1,0 +1,16 @@
+version: "3.1"
+
+stories:
+  - story: greet then ask login
+    steps:
+      - intent: greet
+      - action: reetutter_g
+      - intent: ask_login
+      - action: utter_login
+
+  - story: greet then ask appointment
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_book_appointment
+      - action: utter_book_appointment

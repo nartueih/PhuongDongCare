@@ -1,0 +1,152 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - xin chào
+      - chào bạn
+      - hello
+      - hi
+      - cho mình hỏi
+      - ad ơi
+      - bot ơi
+      - xin chào bot
+      - alo
+      - cho hỏi chút
+      - xin chao
+      - chao ban
+
+  - intent: ask_register_patient
+    examples: |
+      - đăng ký bệnh nhân như thế nào?
+      - cách tạo tài khoản bệnh nhân
+      - tôi muốn đăng ký bệnh nhân
+      - hướng dẫn đăng ký tài khoản bệnh nhân
+      - đăng kí bệnh nhân
+      - đăng ký tk bệnh nhân
+      - tạo tk bệnh nhân
+      - cách đăng ký tài khoản
+      - hướng dẫn tạo tài khoản
+      - mình đăng ký bệnh nhân ở đâu?
+      - đăng ký user bệnh nhân
+      - bệnh nhân đăng ký sao vậy?
+      - đăng ký cho người bệnh
+      - tạo tài khoản để đặt lịch
+      - dang ky benh nhan nhu the nao
+      - huong dan dang ki benh nhan
+
+  - intent: ask_register_doctor
+    examples: |
+      - đăng ký bác sĩ như thế nào?
+      - tôi muốn tạo tài khoản bác sĩ
+      - hướng dẫn đăng ký cho bác sĩ
+      - form đăng ký bác sĩ ở đâu?
+      - đăng kí bác sĩ
+      - bác sĩ đăng ký ở đâu?
+      - tạo tk bác sĩ
+      - tạo tài khoản cho bs
+      - hướng dẫn đăng ký bs
+      - đăng ký làm bác sĩ trên hệ thống
+      - tôi là bác sĩ muốn đăng ký
+      - cho xin form đăng ký bác sĩ
+      - cách đăng ký tài khoản bác sĩ
+      - đăng ký bệnh viện cho bác sĩ
+      - dang ky bac si nhu the nao
+      - huong dan dang ki bs
+
+  - intent: ask_login
+    examples: |
+      - làm sao để đăng nhập?
+      - hướng dẫn đăng nhập
+      - tôi không biết đăng nhập ở đâu
+      - cách vào tài khoản
+      - đăng nhập như nào?
+      - login như thế nào?
+      - mình không vào được tài khoản
+      - cách login
+      - đăng nhập ở đâu vậy?
+      - tôi quên bước đăng nhập
+      - hướng dẫn vào hệ thống
+      - làm sao vào dashboard
+      - sign in ở đâu
+      - mình muốn đăng nhập
+      - dang nhap nhu nao
+      - huong dan dang nhap
+
+  - intent: ask_book_appointment
+    examples: |
+      - cách đặt lịch khám
+      - tôi muốn đặt lịch hẹn
+      - hướng dẫn đặt lịch
+      - làm sao để hẹn bác sĩ?
+      - đặt lịch như nào?
+      - đặt lịch ở đâu?
+      - cách hẹn khám bệnh
+      - mình muốn hẹn lịch với bác sĩ
+      - hướng dẫn tạo lịch hẹn
+      - đặt lịch online thế nào?
+      - đặt lịch khám trên web
+      - tạo appointment như thế nào
+      - đặt hẹn nhanh
+      - cách đặt lịch tại dashboard
+      - dat lich kham nhu the nao
+      - huong dan dat lich kham
+
+  - intent: ask_contact
+    examples: |
+      - số hotline là gì?
+      - cho tôi số liên hệ
+      - thông tin liên lạc
+      - cần gọi số nào?
+      - tổng đài bao nhiêu?
+      - số đặt lịch là số mấy?
+      - liên hệ bệnh viện sao?
+      - cho xin hotline
+      - có số điện thoại hỗ trợ không?
+      - tôi cần gọi ai?
+      - thông tin tổng đài
+      - số hotline khẩn cấp
+      - số gọi đặt lịch
+      - cần số điện thoại tư vấn
+      - so hotline la gi
+      - so dien thoai dat lich
+
+  - intent: ask_working_hours
+    examples: |
+      - thời gian làm việc
+      - giờ làm việc là khi nào?
+      - bệnh viện làm việc mấy giờ?
+      - bên mình mở cửa lúc nào?
+      - làm việc từ mấy giờ đến mấy giờ?
+      - giờ hoạt động của phòng khám
+      - lịch làm việc trong tuần
+      - có làm thứ bảy không?
+      - working hours
+      - opening hours
+      - gio lam viec
+      - thoi gian lam viec
+
+  - intent: out_of_scope
+    examples: |
+      - kể chuyện cười đi
+      - dự báo thời tiết hôm nay
+      - giá vàng hôm nay
+      - bạn là ai vậy
+      - viết giúp tôi một bài thơ
+      - đặt đồ ăn giúp tôi
+      - mở nhạc đi
+      - tôi muốn hỏi chuyện không liên quan
+
+  - intent: goodbye
+    examples: |
+      - tạm biệt
+      - cảm ơn
+      - bye
+      - hẹn gặp lại
+      - oke cảm ơn
+      - được rồi
+      - thế nhé
+      - out nha
+      - kết thúc
+      - cam on
+      - tam biet

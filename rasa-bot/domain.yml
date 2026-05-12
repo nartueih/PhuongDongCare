@@ -1,0 +1,47 @@
+version: "3.1"
+
+intents:
+  - greet
+  - ask_register_patient
+  - ask_register_doctor
+  - ask_login
+  - ask_book_appointment
+  - ask_contact
+  - ask_working_hours
+  - out_of_scope
+  - goodbye
+
+responses:
+  utter_greet:
+    - text: "Xin chào, tôi là trợ lý PhuongDongCare. Bạn cần hướng dẫn gì?"
+
+  utter_register_patient:
+    - text: "Bạn vào Trang chủ, bấm 'Trang dành cho bệnh nhân', điền biểu mẫu đăng ký và bấm tạo tài khoản."
+
+  utter_register_doctor:
+    - text: "Bạn vào Trang chủ, bấm 'Trang dành cho bác sĩ', điền đầy đủ thông tin và gửi đăng ký."
+
+  utter_login:
+    - text: "Bạn vào trang Đăng nhập, nhập email và mật khẩu đã đăng ký, sau đó bấm Đăng nhập."
+
+  utter_book_appointment:
+    - text: "Sau khi đăng nhập, vào Dashboard và chọn tạo lịch hẹn, điền bác sĩ, ngày giờ và xác nhận."
+
+  utter_contact:
+    - text: "Hotline đặt lịch: 1900 1806. Nếu gặp sự cố khẩn cấp, gọi 0833 015 115."
+
+  utter_working_hours:
+    - text: "Thời gian làm việc tham khảo: Thứ Hai đến Thứ Bảy, 07:30 - 17:00. Bạn có thể gọi 1900 1806 để xác nhận theo từng khoa."
+
+  utter_goodbye:
+    - text: "Cảm ơn bạn. Nếu cần hỗ trợ thêm, hãy nhắn tin cho tôi."
+
+  utter_fallback:
+    - text: "Tôi chưa hiểu rõ câu hỏi. Bạn có thể hỏi về đăng ký, đăng nhập hoặc đặt lịch."
+
+  utter_out_of_scope:
+    - text: "Xin lỗi, nội dung này hiện chưa có trong kịch bản hỗ trợ. Bạn có thể hỏi về đăng ký, đăng nhập, đặt lịch, hotline hoặc thời gian làm việc."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

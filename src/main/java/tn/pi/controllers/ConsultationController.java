@@ -37,7 +37,7 @@ public class ConsultationController {
         Doctor doctor = (Doctor) session.getAttribute("loggedInDoctor");
 
         if (doctor == null) {
-            return "redirect:/doctor/login";
+            return "redirect:/login";
         }
 
         List<Appointment> appointments = appointmentRepository.findByDoctor(doctor);
@@ -50,7 +50,7 @@ public class ConsultationController {
         Doctor doctor = (Doctor) session.getAttribute("loggedInDoctor");
 
         if (doctor == null) {
-            return "redirect:/doctor/login";
+            return "redirect:/login";
         }
 
         Optional<Appointment> appointmentOpt = appointmentRepository.findById(appointmentId);
@@ -75,7 +75,7 @@ public class ConsultationController {
         Doctor doctor = (Doctor) session.getAttribute("loggedInDoctor");
 
         if (doctor == null) {
-            return "redirect:/doctor/login";
+            return "redirect:/login";
         }
 
         if (consultation.getAppointment() == null || consultation.getAppointment().getId() == null) {
@@ -96,6 +96,9 @@ public class ConsultationController {
         }
 
         appointment.setStatus("Completed");
+        appointment.setResultReadyAt(LocalDateTime.now());
+        appointment.setResultAcknowledged(false);
+        appointment.setResultMessage("Bác sĩ đã có kết quả khám cho lịch hẹn của bạn. Vui lòng vào mục tư vấn để xem chi tiết.");
         appointmentRepository.save(appointment);
 
         consultation.setAppointment(appointment);

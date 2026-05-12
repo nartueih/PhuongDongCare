@@ -1,273 +1,152 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edit Doctor Profile | PhuongDongCare</title>
-  <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <style>
-    :root {
-      --primary: #4caf50;
-      --primary-light: #66bb6a;
-      --primary-dark: #388e3c;
-      --secondary: #43a047;
-      --accent: #5cb85c;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg,
-      #ffffff 0%,
-      #e8f5e9 30%,
-      #c8e6c9 70%,
-      #a5d6a7 100%);
-      min-height: 100vh;
-      color: #333;
-      background-attachment: fixed;
-    }
-
-    .dashboard-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .doctor-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      border-radius: 15px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      backdrop-filter: blur(5px);
-      background-color: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-
-    .header-content {
-      flex: 1;
-    }
-
-    .doctor-header h1 {
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .doctor-header p {
-      opacity: 0.8;
-      margin-bottom: 0;
-    }
-
-    .doctor-card {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      transition: all 0.3s ease;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255,255,255,0.5);
-      margin-bottom: 2rem;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .doctor-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    }
-
-    .card-header {
-      background: linear-gradient(135deg, var(--secondary), var(--accent));
-      color: white;
-      padding: 1.5rem;
-      font-weight: 500;
-      font-size: 1.25rem;
-      border-radius: 12px 12px 0 0 !important;
-    }
-
-    .card-body {
-      padding: 2rem;
-    }
-
-    .btn-doctor {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border: none;
-      border-radius: 8px;
-      padding: 0.75rem 1.5rem;
-      color: white;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
-    }
-
-    .btn-doctor:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
-      color: white;
-      background: linear-gradient(135deg, var(--accent), var(--primary-dark));
-    }
-
-    .btn-outline-doctor {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-outline-doctor:hover {
-      background-color: var(--primary);
-      color: white;
-    }
-
-    .form-control {
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      transition: all 0.3s ease;
-      border: 1px solid #ced4da;
-    }
-
-    .form-control:focus {
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
-    }
-
-    .form-label {
-      font-weight: 500;
-      color: var(--primary-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .password-container {
-      position: relative;
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      cursor: pointer;
-      color: #6c757d;
-    }
-
-    .toggle-password:hover {
-      color: var(--primary-dark);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-
-    @media (max-width: 768px) {
-      .dashboard-container {
-        padding: 1rem;
-      }
-
-      .doctor-header {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .btn-logout, .btn-doctor {
-        margin-left: 0;
-        margin-top: 1rem;
-        width: 100%;
-      }
-
-      .btn-group {
-        flex-direction: column;
-      }
-
-      body {
-        background: linear-gradient(135deg,
-        #ffffff 10%,
-        #e8f5e9 30%,
-        #a5d6a7 70%,
-        #81c784 100%);
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chỉnh sửa hồ sơ bác sĩ | PhuongDongCare</title>
+    <link rel="shortcut icon" href="https://benhvienphuongdong.vn/public/uploads/logo/favicon-pd.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/doctor.css}">
 </head>
 <body>
-<!-- Dashboard Content -->
-<div class="dashboard-container">
-  <div class="doctor-header">
-    <div class="header-content">
-      <h1>Edit Your Profile</h1>
-      <p>Update your personal information and credentials</p>
-    </div>
-    <div>
-      <a th:href="@{/doctor/profile}" class="btn btn-doctor">View Profile</a>
-      <a th:href="@{/doctor/dashboard}" class="btn btn-outline-doctor">Dashboard</a>
-    </div>
-  </div>
+<div class="doctor-shell">
+    <aside class="doctor-sidebar">
+        <a th:href="@{/doctor/dashboard}" class="doctor-brand">
+            <i class="bi bi-heart-pulse"></i>
+            <span>PhuongDongCare Doctor</span>
+        </a>
 
-  <div class="doctor-card">
-    <div class="card-header">
-      Update Profile Information
-    </div>
-    <div class="card-body">
-      <form th:action="@{/doctor/profile/update}" method="post" th:object="${doctor}">
-        <!-- Username -->
-        <div class="mb-3">
-          <label class="form-label">Username</label>
-          <input type="text" class="form-control" th:field="*{username}" required>
-        </div>
+        <nav class="doctor-nav">
+            <a th:href="@{/doctor/dashboard}" class="doctor-nav-link">
+                <i class="bi bi-grid"></i> Bảng điều khiển
+            </a>
+            <a th:href="@{/doctor/profile}" class="doctor-nav-link active">
+                <i class="bi bi-person-circle"></i> Hồ sơ bác sĩ
+            </a>
+            <a th:href="@{/doctor/reviews}" class="doctor-nav-link">
+                <i class="bi bi-chat-square-quote"></i> Xem đánh giá
+            </a>
+        </nav>
 
-        <!-- Email -->
-        <div class="mb-3">
-          <label class="form-label">Email</label>
-          <input type="email" class="form-control" th:field="*{email}" required>
+        <div class="doctor-sidebar-footer">
+            <a th:href="@{/doctor/logout}" class="logout-link">
+                <i class="bi bi-box-arrow-right"></i> Đăng xuất
+            </a>
         </div>
+    </aside>
 
-        <!-- Specialization -->
-        <div class="mb-3">
-          <label class="form-label">Specialization</label>
-          <input type="text" class="form-control" th:field="*{specialization}" required>
-        </div>
+    <main class="doctor-main">
+        <header class="doctor-topbar">
+            <div>
+                <h1>Chỉnh sửa hồ sơ</h1>
+                <p>Cập nhật thông tin và ảnh nhận diện để bệnh nhân dễ nhận biết bác sĩ.</p>
+            </div>
+            <a th:href="@{/doctor/profile}" class="btn-soft">
+                <i class="bi bi-arrow-left"></i> Quay lại hồ sơ
+            </a>
+        </header>
 
-        <!-- Password with Toggle -->
-        <div class="mb-3 password-container">
-          <label class="form-label">Password</label>
-          <input type="password" id="password" class="form-control" th:field="*{password}" required>
-          <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
-        </div>
+        <div th:if="${msg}" class="msg-box" th:text="${msg}"></div>
 
-        <!-- Buttons -->
-        <div class="btn-group">
-          <button type="submit" class="btn btn-doctor">Save Changes</button>
-          <a th:href="@{/doctor/profile}" class="btn btn-outline-doctor">Cancel</a>
-        </div>
-      </form>
-    </div>
-  </div>
+        <section class="doctor-panel profile-card">
+            <form th:action="@{/doctor/profile/update}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  th:object="${doctor}">
+                <div class="profile-grid">
+                    <div>
+                        <div class="profile-avatar-lg mb-3">
+                            <img id="photoPreview"
+                                 th:if="${doctor.photoFilename != null and !#strings.isEmpty(doctor.photoFilename)}"
+                                 th:src="@{/doctor/photo/{filename}(filename=${doctor.photoFilename})}"
+                                 alt="Ảnh nhận diện bác sĩ">
+                            <span id="photoFallback"
+                                  th:if="${doctor.photoFilename == null or #strings.isEmpty(doctor.photoFilename)}"
+                                  th:text="${doctor.username != null and #strings.length(doctor.username) > 0 ? #strings.substring(doctor.username, 0, 1).toUpperCase() : 'B'}">
+                                B
+                            </span>
+                        </div>
+
+                        <label class="form-label" for="profileImage">Ảnh nhận diện</label>
+                        <input id="profileImage" name="profileImage" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                        <div class="input-help">Chỉ hỗ trợ JPG, PNG, WEBP. Dung lượng tối đa 3MB.</div>
+                    </div>
+
+                    <div>
+                        <div class="mb-3">
+                            <label class="form-label">Tên đăng nhập</label>
+                            <input type="text" class="form-control" th:field="*{username}" required>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" th:field="*{email}" required>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Chuyên khoa</label>
+                            <input type="text" class="form-control" th:field="*{specialization}" required>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('specialization')}" th:errors="*{specialization}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phòng khám</label>
+                            <input type="text" class="form-control" th:field="*{room}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu</label>
+                            <input type="password" class="form-control" th:field="*{password}" required>
+                            <div class="input-help">Nhập lại mật khẩu hiện tại hoặc mật khẩu mới để cập nhật thông tin.</div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn-soft">
+                                <i class="bi bi-check2-circle"></i> Lưu thay đổi
+                            </button>
+                            <a th:href="@{/doctor/profile}" class="btn-danger-soft">
+                                <i class="bi bi-x-circle"></i> Hủy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
 </div>
 
 <script>
-  function togglePassword() {
-    const passwordInput = document.getElementById('password');
-    const icon = document.querySelector('.toggle-password');
+    const imageInput = document.getElementById('profileImage');
+    const photoPreview = document.getElementById('photoPreview');
+    const photoFallback = document.getElementById('photoFallback');
 
-    if (passwordInput.type === 'password') {
-      passwordInput.type = 'text';
-      icon.classList.remove('fa-eye');
-      icon.classList.add('fa-eye-slash');
-    } else {
-      passwordInput.type = 'password';
-      icon.classList.remove('fa-eye-slash');
-      icon.classList.add('fa-eye');
-    }
-  }
+    imageInput?.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        if (photoPreview) {
+            photoPreview.src = url;
+        } else {
+            const img = document.createElement('img');
+            img.id = 'photoPreview';
+            img.src = url;
+            img.alt = 'Ảnh nhận diện bác sĩ';
+            const avatarBox = document.querySelector('.profile-avatar-lg');
+            if (avatarBox) {
+                avatarBox.appendChild(img);
+            }
+        }
+        if (photoFallback) {
+            photoFallback.style.display = 'none';
+        }
+    });
 </script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
